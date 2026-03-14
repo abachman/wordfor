@@ -1,11 +1,10 @@
-require 'wordnet'
+require "wordnet"
 
 # WordNet!
 module Wordfor
   class Lookup
     def initialize
       @lexicon = WordNet::Lexicon.new
-
     end
 
     # Based on example code:
@@ -24,21 +23,21 @@ module Wordfor
 
       origins = @lexicon.lookup_synsets word
 
-      origins.each {|o|
+      origins.each { |o|
         break if visited?(o)
         add_synset_to_map o, :synonyms
 
-        o.traverse(:hyponyms).with_index.each {|ss|
+        o.traverse(:hyponyms).with_index.each { |ss|
           break if visited?(ss)
           add_synset_to_map ss, :hyponyms
         }
 
-        o.traverse(:hypernyms).with_index.each {|ss|
+        o.traverse(:hypernyms).with_index.each { |ss|
           break if visited?(ss)
           add_synset_to_map ss, :hypernyms
         }
 
-        o.traverse(:antonyms).with_index.each {|ss|
+        o.traverse(:antonyms).with_index.each { |ss|
           break if visited?(ss)
           add_synset_to_map ss, :antonyms
         }
@@ -59,7 +58,7 @@ module Wordfor
     end
 
     def filter list, word
-      list.reject {|w| w == word}
+      list.reject { |w| w == word }
     end
 
     def add_synset_to_map synset, relation

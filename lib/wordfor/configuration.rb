@@ -1,10 +1,14 @@
-require 'etc'
+require "etc"
 
 module Wordfor
   class Configuration
     class << self
       def method_missing(method)
         config[method.to_s]
+      end
+
+      def respond_to_missing?(method, include_private = false)
+        config.key?(method.to_s) || super
       end
 
       def config
