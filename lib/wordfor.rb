@@ -1,10 +1,11 @@
-require 'wordfor/core_ext/array'
-require 'wordfor/core_ext/dir'
+require "wordfor/core_ext/array"
+require "wordfor/core_ext/dir"
 
-require 'wordfor/version'
-require 'wordfor/configuration'
-require 'wordfor/plaintext'
-require 'wordfor/lookup'
+require "wordfor/version"
+require "wordfor/configuration"
+require "wordfor/plaintext"
+require "wordfor/lookup"
+require "wordfor/stem"
 
 module Wordfor
   def self.logger

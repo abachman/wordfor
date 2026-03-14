@@ -26,6 +26,10 @@ EOS
   opts.on('-d', '--debug', 'debugging output') do |d|
     options[:debug] = d
   end
+
+  opts.on('-s', '--stem', 'stem the word before lookup') do |s|
+    options[:stem] = s
+  end
 end.parse!
 
 if options[:version]
@@ -34,12 +38,17 @@ if options[:version]
 end
 
 word = ARGV[0]
+original = word
 
 if word.nil?
   puts "You must give a word to look up."
   exit 1
 else
   word = word.strip
+end
+
+if options[:stem]
+  word = Wordfor::Stem.stem(word)
 end
 
 result = Wordfor::Lookup.new.lookup(word)
@@ -54,6 +63,16 @@ def display_word_relationship(words, relationship)
     word_list = words[relationship].join(", ")
     puts "  #{ relationship }:"
     puts '    ' + Wordfor::Plaintext.wrapped_text(word_list, :indent => '    ')
+  end
+end
+
+if options[:stem] && original != word
+  puts "original:\n  #{ original }"
+  puts "base:\n  #{ word }"
+else
+  stem = Wordfor::Stem.stem(original)
+  if stem != original
+    puts "base:\n  #{ Wordfor::Stem.stem(original) }"
   end
 end
 
